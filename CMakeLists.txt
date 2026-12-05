@@ -34,6 +34,11 @@ if(MSOCR_BUILD_TESTS)
   add_executable(msocr_tests tests/test_omr.cpp)
   target_link_libraries(msocr_tests PRIVATE msocr)
   add_test(NAME msocr_tests COMMAND msocr_tests)
+
+  add_executable(msocr_c_api_test tests/test_c_api.c)
+  target_link_libraries(msocr_c_api_test PRIVATE msocr)
+  set_property(TARGET msocr_c_api_test PROPERTY LINKER_LANGUAGE CXX)
+  add_test(NAME msocr_c_api_test COMMAND msocr_c_api_test)
 endif()
 
 include(GNUInstallDirs)
