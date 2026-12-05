@@ -14,15 +14,15 @@ else()
   set(MSOCR_LIBRARY_TYPE STATIC)
 endif()
 
-add_library(msocr ${MSOCR_LIBRARY_TYPE}
-  src/msocr.cpp
-)
+add_library(msocr ${MSOCR_LIBRARY_TYPE} src/msocr.cpp)
 target_include_directories(msocr
   PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
          $<INSTALL_INTERFACE:include>
-  PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
-target_compile_definitions(msocr PRIVATE MSOCR_BUILDING_LIBRARY)
+target_compile_definitions(msocr
+  PRIVATE MSOCR_BUILDING_LIBRARY
+  PUBLIC $<$<BOOL:${MSOCR_BUILD_SHARED}>:MSOCR_SHARED>
+)
 if(MSVC)
   target_compile_options(msocr PRIVATE /W4 /permissive- /EHsc)
 else()
