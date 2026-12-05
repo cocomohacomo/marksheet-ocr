@@ -25,7 +25,7 @@ int main() {
   };
   msocr_rect roi{0.0, 0.0, 1.0, 1.0};
   msocr_omr_options options{
-    sizeof(msocr_omr_options), MSOCR_API_VERSION, 128, 0.02, 0.20, 0.10
+    sizeof(msocr_omr_options), MSOCR_API_VERSION, 128, 0.20, 0.80, 0.10
   };
   msocr_omr_result result{};
   result.struct_size = sizeof(msocr_omr_result);
